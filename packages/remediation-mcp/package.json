@@ -1,0 +1,32 @@
+{
+  "name": "remediation-mcp",
+  "version": "0.1.0",
+  "description": "MCP server over a simulated service fleet: read-only metric history and synthesized logs, plus restart_service/scale_service, which refuse to act without confirm: true and only fix the kind of incident they're actually meant for.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "anomaly-detector": "0.1.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "bin": {
+    "remediation-mcp": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

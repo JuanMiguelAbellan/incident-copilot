@@ -1,0 +1,31 @@
+{
+  "name": "incident-copilot-api",
+  "version": "0.1.0",
+  "description": "Ticks a synthetic metrics feed through an isolation forest, opens an incident when it flags one, and on request runs a react-agent-loop agent over remediation-mcp to investigate and propose a fix that only runs once a human approves it.",
+  "type": "module",
+  "main": "dist/cli.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "anomaly-detector": "0.1.0",
+    "fastify": "^5.1.0",
+    "mcp-agent-bridge": "0.1.0",
+    "react-agent-loop": "^1.0.0",
+    "remediation-mcp": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

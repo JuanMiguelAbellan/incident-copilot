@@ -1,0 +1,23 @@
+{
+  "name": "anomaly-detector",
+  "version": "0.1.0",
+  "description": "A from-scratch isolation forest scoring a sliding window of live service metrics, plus a synthetic metrics feed with injectable incident scenarios to test it against ground truth.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

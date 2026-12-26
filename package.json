@@ -1,0 +1,20 @@
+{
+  "name": "incident-copilot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An on-call agent: a from-scratch isolation forest watches live service metrics, and when it flags an anomaly, a ReAct agent investigates over real MCP tools and proposes a remediation that only runs once a human clicks approve.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "author": "Juan Miguel Abellán"
+}

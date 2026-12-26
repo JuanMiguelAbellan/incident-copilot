@@ -1,0 +1,373 @@
+:root {
+  --bg: #0b0d12;
+  --card: #151922;
+  --border: #232834;
+  --text: #c7ccd6;
+  --muted: #838b9c;
+  --heading: #f3f5f8;
+  --accent: #e8a33d;
+  --danger: #d03b3b;
+  --ok: #3bb273;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.app_header h1 {
+  color: var(--heading);
+  margin: 0 0 0.4rem;
+  font-size: 1.8rem;
+}
+
+.app_header p {
+  color: var(--muted);
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.config_row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1.25rem 0;
+}
+
+.config_row input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.config_row label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--heading);
+  font-size: 1.05rem;
+}
+
+.chat_input_row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.chat_input_row textarea {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 2.5rem;
+}
+
+.chat_button {
+  background: var(--accent);
+  color: #1a1206;
+  border: none;
+  border-radius: 8px;
+  padding: 0 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat_button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.chat_error {
+  color: var(--danger);
+  margin-top: 0.5rem;
+}
+
+.trace_steps {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.step_tool_call {
+  border-left: 3px solid var(--accent);
+}
+
+.step_tool_result {
+  border-left: 3px solid var(--ok);
+}
+
+.step_tool_error {
+  border-left: 3px solid var(--danger);
+}
+
+.step_final_answer {
+  border-left: 3px solid var(--heading);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.step_label {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.step_body {
+  margin-top: 0.3rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.traces_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.traces_list li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.traces_list li:hover {
+  border-color: var(--accent);
+}
+
+.metrics_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.metric_tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.metric_tile_value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.metric_tile_label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.tool_usage_row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.tool_usage_bar_wrap {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.tool_usage_bar {
+  height: 100%;
+  background: var(--accent);
+}
+
+.evals_chart {
+  width: 100%;
+  height: auto;
+}
+
+.evals_run_button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.evals_run_button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.metrics_charts_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.metric_card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.metric_card_highlighted {
+  border-color: var(--accent);
+}
+
+.metric_card_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.metric_chart {
+  width: 100%;
+  height: auto;
+}
+
+.incidents_list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.incidents_list li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.incidents_list li:hover {
+  border-color: var(--accent);
+}
+
+.incident_selected {
+  border-color: var(--accent) !important;
+  background: rgba(232, 163, 61, 0.06);
+}
+
+.badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.badge_open {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.badge_investigating {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.badge_resolved {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.incident_detail {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.incident_detail_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.approval_card {
+  margin-top: 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: rgba(232, 163, 61, 0.06);
+}
+
+.approval_card p {
+  margin: 0 0 0.6rem;
+}
